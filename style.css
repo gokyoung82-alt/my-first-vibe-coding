@@ -1,0 +1,102 @@
+:root {
+    /* 모던하고 우아한 다크 그라데이션 조합 */
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #312e81 50%, #4c1d95 100%);
+    --text-gradient: linear-gradient(to right, #c084fc, #f472b6, #fb923c);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* 모던 폰트 적용 */
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    
+    /* 애니메이션 되는 그라데이션 배경 */
+    background-image: var(--bg-gradient);
+    background-size: 200% 200%;
+    animation: bg-pan 15s infinite alternate ease-in-out;
+    
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    z-index: 10;
+    
+    /* 문장 주변을 글자(보라/핑크/오렌지)와 어울리는 은은한 유리 질감 배경으로 감싸기 */
+    padding: 5rem 8rem;
+    background: rgba(192, 132, 252, 0.12); /* 텍스트 시작색인 보라빛 틴트 */
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(244, 114, 182, 0.3); /* 핑크빛 테두리 */
+    border-radius: 40px;
+    box-shadow: 0 0 100px rgba(244, 114, 182, 0.2), inset 0 0 40px rgba(251, 146, 60, 0.1);
+}
+
+.title {
+    font-size: 8rem; /* 5rem에서 훨씬 더 크게 변경 */
+    line-height: 1.2;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    
+    /* 텍스트 그라데이션 효과 */
+    background: var(--text-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    
+    /* 은은한 네온 빛 효과 */
+    filter: drop-shadow(0px 0px 20px rgba(244, 114, 182, 0.4));
+    
+    /* 등장 애니메이션 */
+    opacity: 0;
+    transform: translateY(40px);
+    animation: slide-up-fade 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 추가적인 마이크로 인터랙션 (마우스 호버 시 살짝 떠오름) */
+.title:hover {
+    transform: scale(1.02) !important;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    filter: drop-shadow(0px 0px 30px rgba(244, 114, 182, 0.6));
+}
+
+/* 배경 움직임 애니메이션 */
+@keyframes bg-pan {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+/* 텍스트 등장 애니메이션 */
+@keyframes slide-up-fade {
+    0% {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        /* !important를 사용해 hover와 충돌을 막지는 않지만 초기 위치를 잡아줌 */
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* 모바일 화면 대응 (반응형) */
+@media (max-width: 768px) {
+    .container {
+        padding: 3rem 2rem;
+        margin: 0 20px;
+    }
+    .title {
+        font-size: 4rem;
+        padding: 0;
+        word-break: keep-all; /* 단어 단위로 줄바꿈 되도록 설정 */
+    }
+}

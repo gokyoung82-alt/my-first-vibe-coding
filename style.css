@@ -1,7 +1,8 @@
 :root {
-    /* 모던하고 우아한 다크 그라데이션 조합 */
-    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #312e81 50%, #4c1d95 100%);
-    --text-gradient: linear-gradient(to right, #c084fc, #f472b6, #fb923c);
+    /* 고급스러운 밝은 회색 그라데이션 */
+    --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #94a3b8 100%);
+    /* 배경과 조화롭게 어울리는 진하고 깊이 있는 다크 그레이 그라데이션 */
+    --text-gradient: linear-gradient(to right, #475569 0%, #1e293b 100%);
 }
 
 * {
@@ -11,7 +12,6 @@
 }
 
 body {
-    /* 모던 폰트 적용 */
     font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     
     /* 애니메이션 되는 그라데이션 배경 */
@@ -31,30 +31,36 @@ body {
     text-align: center;
     z-index: 10;
     
-    /* 문장 주변을 글자(보라/핑크/오렌지)와 어울리는 은은한 유리 질감 배경으로 감싸기 */
+    /* 맑은 화이트 텍스트가 돋보이도록 하는 고급스러운 글래스모피즘 효과 */
     padding: 5rem 8rem;
-    background: rgba(192, 132, 252, 0.12); /* 텍스트 시작색인 보라빛 틴트 */
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border: 1px solid rgba(244, 114, 182, 0.3); /* 핑크빛 테두리 */
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
     border-radius: 40px;
-    box-shadow: 0 0 100px rgba(244, 114, 182, 0.2), inset 0 0 40px rgba(251, 146, 60, 0.1);
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8),
+        inset 0 0 20px rgba(255, 255, 255, 0.5);
 }
 
 .title {
-    font-size: 8rem; /* 5rem에서 훨씬 더 크게 변경 */
+    font-size: 8rem;
     line-height: 1.2;
     font-weight: 900;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.03em;
     
-    /* 텍스트 그라데이션 효과 */
+    /* 진한 그레이 톤 컬러 */
     background: var(--text-gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     
-    /* 은은한 네온 빛 효과 */
-    filter: drop-shadow(0px 0px 20px rgba(244, 114, 182, 0.4));
+    /* 과도한 테두리를 빼고 자연스럽게 윤곽을 잡아줌 */
+    -webkit-text-stroke: 1px rgba(30, 41, 59, 0.1);
+    
+    /* 무게감을 주는 은은한 그림자 적용 */
+    filter: drop-shadow(0px 10px 20px rgba(0, 0, 0, 0.15));
     
     /* 등장 애니메이션 */
     opacity: 0;
@@ -62,11 +68,48 @@ body {
     animation: slide-up-fade 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* 추가적인 마이크로 인터랙션 (마우스 호버 시 살짝 떠오름) */
+.next-btn {
+    margin-top: 3rem;
+    padding: 1.2rem 3rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: 'Outfit', sans-serif;
+    color: white;
+    
+    /* 세련된 인디고 블루 그라데이션 - 텍스트의 다크 그레이와 조화로움 */
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    
+    /* 버튼에 깊이감을 주는 그림자 */
+    box-shadow: 0 10px 25px rgba(79, 70, 229, 0.3);
+    
+    /* 부드러운 전환 효과 */
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    
+    /* 등장 애니메이션 (타이틀보다 조금 늦게 등장하도록 딜레이) */
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slide-up-fade 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+}
+
+.next-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    background: linear-gradient(135deg, #818cf8 0%, #6366f1 100%);
+    box-shadow: 0 15px 35px rgba(79, 70, 229, 0.4);
+}
+
+.next-btn:active {
+    transform: translateY(-2px) scale(0.98);
+}
+
+/* 추가적인 마이크로 인터랙션 */
 .title:hover {
     transform: scale(1.02) !important;
     transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    filter: drop-shadow(0px 0px 30px rgba(244, 114, 182, 0.6));
+    -webkit-text-stroke: 1px rgba(30, 41, 59, 0.3);
+    filter: drop-shadow(0px 15px 30px rgba(0, 0, 0, 0.2));
 }
 
 /* 배경 움직임 애니메이션 */
@@ -75,7 +118,7 @@ body {
     100% { background-position: 100% 50%; }
 }
 
-/* 텍스트 등장 애니메이션 */
+/* 텍스트 및 버튼 등장 애니메이션 */
 @keyframes slide-up-fade {
     0% {
         opacity: 0;
@@ -83,7 +126,6 @@ body {
     }
     100% {
         opacity: 1;
-        /* !important를 사용해 hover와 충돌을 막지는 않지만 초기 위치를 잡아줌 */
         transform: translateY(0) scale(1);
     }
 }
@@ -97,6 +139,10 @@ body {
     .title {
         font-size: 4rem;
         padding: 0;
-        word-break: keep-all; /* 단어 단위로 줄바꿈 되도록 설정 */
+        word-break: keep-all;
+    }
+    .next-btn {
+        padding: 1rem 2.5rem;
+        font-size: 1rem;
     }
 }
